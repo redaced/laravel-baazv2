@@ -7,7 +7,7 @@ BaazV2 API-тай холбогдох Laravel пакет. Энэ пакетийн
 Composer ашиглан суулгах:
 
 ```bash
-composer require yourusername/laravel-baazv2
+composer require redaced/laravel-baazv2
 ```
 
 ## Тохиргоо
@@ -29,7 +29,7 @@ Laravel 5.5+ хувилбарт энэ пакет автоматаар бүрт�
 Тохиргооны файлыг хуулах:
 
 ```bash
-php artisan vendor:publish --provider="YourUsername\LaravelBaazV2\BaazV2ServiceProvider" --tag="config"
+php artisan vendor:publish --provider="redaced\LaravelBaazV2\BaazV2ServiceProvider" --tag="config"
 ```
 
 `.env` файлдаа BaazV2 API түлхүүрээ тохируулна:
@@ -122,27 +122,43 @@ $sales = BaazV2::transactions()->getSales([
 // Борлуулалт үүсгэх
 $sale = BaazV2::transactions()->createSale(
     [
-        'customer_uuid' => '550e8400-e29b-41d4-a716-446655440000',
-        'invoice_date' => '2024-05-10',
-        'invoice_no' => 'INV-001',
-        'description' => 'Борлуулалт',
+        'brc' => 'BRC001',
+        'reference' => 'REF001',
+        'check_qty' => true,
+        'is_draft' => false,
+        'is_order' => false,
+        'name' => 'SALE-0001',
+        'date' => '2024-03-20',
+        'payment_date' => '2024-03-20',
+        'customer_id' => '550e8400-e29b-41d4-a716-446655440000',
+        'customer_name' => 'Харилцагч 1',
+        'customer_code' => 'CUST001',
+        'contract_number' => 'CNT001',
+        'origin' => 'POS',
+        'description' => 'Борлуулалтын тайлбар',
+        'status' => 'draft',
+        'location_id' => '550e8400-e29b-41d4-a716-446655440001',
+        'location_name' => 'Төв агуулах',
+        'lines' => [
+            [
+                'item_id' => '550e8400-e29b-41d4-a716-446655440002',
+                'uom_id' => '550e8400-e29b-41d4-a716-446655440003',
+                'qty' => 2,
+                'price_unit' => 10000,
+                'amount' => 20000,
+                'description' => 'Бараа 1'
+            ],
+            [
+                'item_id' => '550e8400-e29b-41d4-a716-446655440004',
+                'uom_id' => '550e8400-e29b-41d4-a716-446655440003',
+                'qty' => 1,
+                'price_unit' => 15000,
+                'amount' => 15000,
+                'description' => 'Бараа 2'
+            ]
+        ]
     ],
-    [
-        [
-            'item_uuid' => '550e8400-e29b-41d4-a716-446655440001',
-            'quantity' => 2,
-            'price' => 10000,
-            'amount' => 20000,
-            'description' => 'Бараа 1',
-        ],
-        [
-            'item_uuid' => '550e8400-e29b-41d4-a716-446655440002',
-            'quantity' => 1,
-            'price' => 15000,
-            'amount' => 15000,
-            'description' => 'Бараа 2',
-        ],
-    ]
+    [] // Энэ параметр ашиглагдахгүй боловч функцийн заалтаас хамаарч хэвээр үлдээв
 );
 
 // Худалдан авалтын жагсаалт авах
@@ -154,20 +170,33 @@ $purchases = BaazV2::transactions()->getPurchases([
 // Худалдан авалт үүсгэх
 $purchase = BaazV2::transactions()->createPurchase(
     [
-        'customer_uuid' => '550e8400-e29b-41d4-a716-446655440000',
-        'invoice_date' => '2024-05-10',
-        'invoice_no' => 'INV-001',
-        'description' => 'Худалдан авалт',
+        'brc' => 'BRC001',
+        'reference' => 'REF001',
+        'check_qty' => true,
+        'is_draft' => false,
+        'name' => 'PURCHASE-0001',
+        'date' => '2024-03-20',
+        'payment_date' => '2024-03-20',
+        'customer_id' => '550e8400-e29b-41d4-a716-446655440000',
+        'customer_name' => 'Нийлүүлэгч 1',
+        'customer_code' => 'SUPP001',
+        'contract_number' => 'CNT001',
+        'description' => 'Худалдан авалтын тайлбар',
+        'status' => 'draft',
+        'location_id' => '550e8400-e29b-41d4-a716-446655440001',
+        'location_name' => 'Төв агуулах',
+        'lines' => [
+            [
+                'item_id' => '550e8400-e29b-41d4-a716-446655440002',
+                'uom_id' => '550e8400-e29b-41d4-a716-446655440003',
+                'qty' => 5,
+                'price_unit' => 8000,
+                'amount' => 40000,
+                'description' => 'Бараа 1'
+            ]
+        ]
     ],
-    [
-        [
-            'item_uuid' => '550e8400-e29b-41d4-a716-446655440001',
-            'quantity' => 5,
-            'price' => 8000,
-            'amount' => 40000,
-            'description' => 'Бараа 1',
-        ],
-    ]
+    [] // Энэ параметр ашиглагдахгүй боловч функцийн заалтаас хамаарч хэвээр үлдээв
 );
 ```
 
