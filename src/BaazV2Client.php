@@ -7,7 +7,10 @@ use GuzzleHttp\Exception\GuzzleException;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Config;
 use redaced\LaravelBaazV2\Services\CustomerService;
+use redaced\LaravelBaazV2\Services\ItemService;
+use redaced\LaravelBaazV2\Services\LocationService;
 use redaced\LaravelBaazV2\Services\TransactionService;
+use redaced\LaravelBaazV2\Services\AddressService;
 
 class BaazV2Client
 {
@@ -38,6 +41,27 @@ class BaazV2Client
      * @var \redaced\LaravelBaazV2\Services\CustomerService
      */
     protected $customerService;
+
+    /**
+     * Байршлын үйлчилгээ
+     *
+     * @var \redaced\LaravelBaazV2\Services\LocationService
+     */
+    protected $locationService;
+
+    /**
+     * Бараа материалын үйлчилгээ
+     *
+     * @var \redaced\LaravelBaazV2\Services\ItemService
+     */
+    protected $itemService;
+
+    /**
+     * Хаягийн үйлчилгээ
+     *
+     * @var \redaced\LaravelBaazV2\Services\AddressService
+     */
+    protected $addressService;
 
     /**
      * Гүйлгээний үйлчилгээ
@@ -81,6 +105,48 @@ class BaazV2Client
         }
 
         return $this->customerService;
+    }
+
+    /**
+     * Байршлын үйлчилгээ авах
+     *
+     * @return \redaced\LaravelBaazV2\Services\LocationService
+     */
+    public function locations(): LocationService
+    {
+        if (!isset($this->locationService)) {
+            $this->locationService = new LocationService($this);
+        }
+
+        return $this->locationService;
+    }
+
+    /**
+     * Бараа материалын үйлчилгээ авах
+     *
+     * @return \redaced\LaravelBaazV2\Services\ItemService
+     */
+    public function items(): ItemService
+    {
+        if (!isset($this->itemService)) {
+            $this->itemService = new ItemService($this);
+        }
+
+        return $this->itemService;
+    }
+
+    /**
+     * Хаягийн үйлчилгээ авах
+     *
+     * @return \redaced\LaravelBaazV2\Services\AddressService
+     */
+    public function addresses(): AddressService
+    {
+        if (!isset($this->addressService)) {
+            $this->addressService = new AddressService($this);
+        }
+
+        return $this->addressService;
     }
 
     /**
@@ -134,6 +200,19 @@ class BaazV2Client
     public function delete(string $endpoint, array $data = []): array
     {
         return $this->request('DELETE', $endpoint, ['json' => $data]);
+    }
+
+    /**
+     * PUT хүсэлт илгээх
+     *
+     * @param string $endpoint
+     * @param array $data
+     * @return array
+     * @throws \Exception
+     */
+    public function put(string $endpoint, array $data = []): array
+    {
+        return $this->request('PUT', $endpoint, ['json' => $data]);
     }
 
     /**
