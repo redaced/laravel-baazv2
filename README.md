@@ -17,12 +17,12 @@ Laravel 5.5+ хувилбарт энэ пакет автоматаар бүрт�
 ```php
 'providers' => [
     // ...
-    YourUsername\LaravelBaazV2\BaazV2ServiceProvider::class,
+    redaced\LaravelBaazV2\BaazV2ServiceProvider::class,
 ];
 
 'aliases' => [
     // ...
-    'BaazV2' => YourUsername\LaravelBaazV2\Facades\BaazV2::class,
+    'BaazV2' => redaced\LaravelBaazV2\Facades\BaazV2::class,
 ];
 ```
 
@@ -40,6 +40,43 @@ BAAZV2_BASE_URL=https://apistg.baaz.mn
 ```
 
 ## Ашиглах
+
+### Дансуудтай ажиллах
+
+```php
+// Дансны жагсаалт авах
+$accounts = BaazV2::accounts()->list([
+    'type' => 'ASSET',
+    'is_parent' => true,
+]);
+
+// Дансны төрлөөр жагсаалт авах
+$assetAccounts = BaazV2::accounts()->listByType('ASSET', true);
+
+// Эцэг дансны дэд дансуудыг авах
+$childAccounts = BaazV2::accounts()->listChildren(1);
+
+// Шинэ данс үүсгэх
+$newAccount = BaazV2::accounts()->create([
+    'custom_code' => '1100',
+    'name' => 'Шинэ данс',
+    'is_parent' => false,
+    'is_active' => true,
+    'type' => 'ASSET'
+]);
+
+// Данс засах
+$updatedAccount = BaazV2::accounts()->update(1, [
+    'name' => 'Шинэчилсэн данс',
+    'is_active' => false,
+]);
+
+// Дансны дэлгэрэнгүй мэдээлэл авах
+$accountDetails = BaazV2::accounts()->getById(1);
+
+// Данс устгах
+$deletedAccount = BaazV2::accounts()->delete(1);
+```
 
 ### Харилцагчтай ажиллах
 
@@ -134,6 +171,37 @@ $purchase = BaazV2::transactions()->createPurchase(
 );
 ```
 
+### Хаягуудтай ажиллах
+
+```php
+// Хаягийн жагсаалт авах
+$addresses = BaazV2::addresses()->list([
+    'region' => 'Улаанбаатар',
+]);
+
+// Шинэ хаяг үүсгэх
+$newAddress = BaazV2::addresses()->create([
+    'owner_id' => '550e8400-e29b-41d4-a716-446655440000',
+    'owner_type' => 'customer',
+    'address_type' => 'billing',
+    'country' => 'Монгол',
+    'region' => 'Улаанбаатар',
+    'district' => 'Баянзүрх',
+    'street' => '10-р хороо',
+    'address_line' => '202 тоот',
+    'is_default' => true,
+]);
+
+// Хаяг засах
+$updatedAddress = BaazV2::addresses()->update('550e8400-e29b-41d4-a716-446655440002', [
+    'region' => 'Дархан-Уул',
+    'district' => 'Дархан сум',
+]);
+
+// Хаяг устгах
+$deletedAddress = BaazV2::addresses()->delete('550e8400-e29b-41d4-a716-446655440002');
+```
+
 ### Шууд API хүсэлт
 
 Хэрэв танд дээрх интерфейсүүдэд байхгүй API хүсэлт шаардлагатай бол, шууд BaazV2 клиентийг ашиглах боломжтой:
@@ -153,6 +221,12 @@ $response = BaazV2::post('/b10/some_endpoint', [
 
 // DELETE хүсэлт
 $response = BaazV2::delete('/b10/some_endpoint/uuid');
+```
+
+## Тестийг ажиллуулах
+
+```bash
+vendor/bin/phpunit
 ```
 
 ## Лиценз
