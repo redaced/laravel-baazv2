@@ -1,0 +1,45 @@
+# Composer
+/vendor/
+composer.lock
+
+# PHPUnit
+.phpunit.result.cache
+.phpunit.cache/
+
+# PHP-CS-Fixer
+.php_cs.cache
+.php-cs-fixer.cache
+
+# PhpStorm
+.idea/
+
+# VS Code
+.vscode/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Mac OS
+.DS_Store
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Node.js
+/node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build directories
+/build/
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.backup 
+/APIS

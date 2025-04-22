@@ -1,0 +1,44 @@
+{
+  "name": "redaced/laravel-baazv2",
+  "description": "Laravel package for connecting to BaazV2 API",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Э.Батмөнх",
+      "email": "peternity9@gmail.com"
+    }
+  ],
+  "require": {
+    "php": "^8.2",
+    "guzzlehttp/guzzle": "^7.0",
+    "illuminate/support": "^8.0|^9.0|^10.0|^11.0",
+    "illuminate/http": "^8.0|^9.0|^10.0|^11.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^6.0|^7.0|^8.0|^9.0",
+    "phpunit/phpunit": "^9.0|^10.0|^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "redaced\\LaravelBaazV2\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "redaced\\LaravelBaazV2\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "redaced\\LaravelBaazV2\\BaazV2ServiceProvider"
+      ],
+      "aliases": {
+        "BaazV2": "redaced\\LaravelBaazV2\\Facades\\BaazV2"
+      }
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}
