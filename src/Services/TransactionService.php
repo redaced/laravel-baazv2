@@ -32,28 +32,15 @@ class TransactionService
      * @param array $orderBy
      * @return array
      */
-    public function getSales(array $conditions = [], int $pageSize = 20, int $pageNumber = 1, array $orderBy = ['id']): array
-    {
-        // API шаардлагын дагуу бүтэц үүсгэх
-        $formattedConditions = new \stdClass();
-        
-        foreach ($conditions as $key => $value) {
-            // Boolean утгуудыг хоосон объект болгох
-            if (is_bool($value)) {
-                $formattedConditions->$key = $value ? new \stdClass() : null;
-            } else {
-                $formattedConditions->$key = $value;
-            }
-        }
-
+    public function getSales(array $data): array
+    {     
         $data = [
-            'cnd' => $formattedConditions,
+            'cnd' => $data['conditions'] ?? [],
             'list' => [
-                'rpp' => $pageSize,
-                'pg' => $pageNumber
+                'rpp' => $data['pageSize'] ?? 2,
+                'pg' => $data['pageNumber'] ?? 1
             ],
         ];
-
         // Борлуулалтын жагсаалтын эндпойнт
         return $this->client->post('/m20/sale_list/', $data);
     }
@@ -67,7 +54,6 @@ class TransactionService
      */
     public function createSale(array $header, array $details): array
     {
-        // Boolean утгуудыг string болгон хөрвүүлэх
         $formattedHeader = $this->formatBooleanValues($header);
         
         $data = [
@@ -300,5 +286,22 @@ class TransactionService
         ];
 
         return $this->client->post('/m20/purchase_return/', $data);
+    }
+
+    /**
+     * Хөдөлгөөний жагсаалт авах
+     * 
+     * @param array $header Шүүлтүүр
+     * @param int $pageSize Хуудасны хэмжээ
+     * @param int $pageNumber Хуудасны дугаар
+     * @return array
+     */
+    public function getMovements(array $header = []): array
+    {
+        $data = [
+            'hdr' => $header,
+        ];
+
+        return $this->client->post('/m20/move_list/', $data);
     }
 } 

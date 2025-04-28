@@ -32,7 +32,7 @@ class LocationService
      * @param array $orderBy
      * @return array
      */
-    public function getList(array $conditions = [], int $pageSize = 20, int $pageNumber = 1, array $orderBy = ['name']): array
+    public function list(array $conditions = [], int $pageSize = 20, int $pageNumber = 1, array $orderBy = ['name']): array
     {
         // API шаардлагын дагуу бүтэц үүсгэх
         $formattedConditions = new \stdClass();

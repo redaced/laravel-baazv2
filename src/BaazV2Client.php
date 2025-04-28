@@ -85,6 +85,8 @@ class BaazV2Client
         $this->httpClient = new Client(array_merge([
             'base_uri' => $this->baseUrl,
             'timeout' => Config::get('baazv2.timeout', 30),
+            'verify' => false,
+            'debug' => false,
             'headers' => [
                 'Baaz-Api-Key' => $this->apiKey,
                 'Content-Type' => 'application/json',

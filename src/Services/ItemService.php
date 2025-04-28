@@ -31,7 +31,7 @@ class ItemService
      * @param int $pageNumber
      * @return array
      */
-    public function getList(array $conditions = [], int $pageSize = 20, int $pageNumber = 1): array
+    public function list(array $conditions = [], int $pageSize = 20, int $pageNumber = 1): array
     {
         // Хуудаслалтыг тохируулах
         $conditions['pg'] = $pageNumber;
